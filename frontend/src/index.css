@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #151622;
+    color: #f5ebdd;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+select.pyrion-select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: none !important;
+}
+
+select.pyrion-select::-ms-expand {
+  display: none;
+}
+
+/* Custom MapLibre dark styling matching PYRION signature palette */
+.maplibregl-popup-content {
+  background: #20212d !important;
+  color: #f5ebdd !important;
+  border: 1px solid #2e3042 !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  box-shadow: 0 14px 32px rgba(10, 10, 18, 0.65) !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: #20212d !important;
+}
+
+.maplibregl-ctrl-group {
+  background: #20212d !important;
+  border: 1px solid #2e3042 !important;
+}
+
+.maplibregl-ctrl-group button {
+  color: #f5ebdd !important;
+}
+
+.maplibregl-ctrl-scale {
+  background: rgba(21, 22, 34, 0.88) !important;
+  color: #afa9c4 !important;
+  border-color: #2e3042 !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 10px !important;
+}
+
+.maplibregl-ctrl-attrib {
+  background: rgba(21, 22, 34, 0.85) !important;
+  color: #afa9c4 !important;
+  font-size: 10px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: #c9b8e8 !important;
+}
+
+/* Refined custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #151622;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2e3042;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #afa9c4;
+}

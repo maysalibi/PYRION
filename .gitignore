@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+tests/.tmp_test_runtime/
+.coverage
+htmlcov/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment & Secrets
+.env
+.env.local
+.cdsapirc
+
+# Local Runtime Data & Artifacts
+data/raw/*.nc
+data/raw/*.csv
+data/raw/*.tif
+data/processed/*.parquet
+data/processed/*.csv
+data/pyrion.db
+ml/artifacts/*.joblib
+ml/artifacts/*.json
+reports_output/*.pdf
+reports_output/*.csv
+logs/*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

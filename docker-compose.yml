@@ -1,0 +1,67 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: pyrion-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pyrion}
+      POSTGRES_USER: ${POSTGRES_USER:-pyrion_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pyrion_secure_password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pyrion_pgdata:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pyrion_user} -d ${POSTGRES_DB:-pyrion}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.backend
+    container_name: pyrion-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PYRION_ENV: ${PYRION_ENV:-production}
+      PYRION_LOG_LEVEL: ${PYRION_LOG_LEVEL:-INFO}
+      PYRION_JWT_SECRET: ${PYRION_JWT_SECRET:-change-me-in-production-use-at-least-32-random-bytes}
+      PYRION_CORS_ORIGINS: ${PYRION_CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-pyrion_user}:${POSTGRES_PASSWORD:-pyrion_secure_password}@postgres:5432/${POSTGRES_DB:-pyrion}
+      NASA_FIRMS_MAP_KEY: ${NASA_FIRMS_MAP_KEY:-}
+      CDS_API_URL: ${CDS_API_URL:-https://cds.climate.copernicus.eu/api}
+      CDS_API_KEY: ${CDS_API_KEY:-}
+      PYRION_DATA_DIR: /app/data
+      PYRION_MODEL_DIR: /app/ml/artifacts
+      PYRION_REPORTS_DIR: /app/reports_output
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./ml/artifacts:/app/ml/artifacts
+      - ./reports_output:/app/reports_output
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.frontend
+    container_name: pyrion-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+
+volumes:
+  pyrion_pgdata:
